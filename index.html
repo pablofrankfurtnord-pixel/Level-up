@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b09">
+<meta name="description" content="LEVEL UP – dein persönlicher 30-Tage-Neustart für Disziplin, Fitness, Finanzen und Karriere.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>LEVEL UP</title>
+<style>
+:root{--bg:#080b09;--panel:#111713;--panel2:#17211a;--line:#26372b;--green:#39e477;--muted:#9aaba0;--text:#f2f7f3;--red:#ff7272}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#14231a 0,#080b09 52%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:90px}
+header{padding:22px 18px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#080b09ed;backdrop-filter:blur(14px);z-index:5;border-bottom:1px solid #1c2b21}
+.brand{font-size:21px;font-weight:900;letter-spacing:2px}.brand span{color:var(--green)}.sub{font-size:11px;color:var(--muted);letter-spacing:1.6px}
+main{max-width:760px;margin:auto;padding:16px}.screen{display:none}.screen.active{display:block}
+h1{font-size:27px;margin:6px 0 4px}h2{font-size:18px;margin:0 0 12px}p{color:var(--muted);line-height:1.5}
+.card{background:linear-gradient(145deg,#141d17,#0f1511);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 12px 35px #0003}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:#0d130f;border:1px solid #233329;border-radius:14px;padding:13px}.num{font-size:25px;font-weight:850;color:var(--green)}.small{font-size:12px;color:var(--muted)}
+.progress{height:9px;background:#253129;border-radius:20px;overflow:hidden}.progress>i{display:block;height:100%;background:linear-gradient(90deg,#20b95a,var(--green));border-radius:20px}
+button,.btn{border:0;border-radius:12px;background:var(--green);color:#061109;font-weight:800;padding:12px 15px;cursor:pointer}button.secondary{background:#1b2920;color:var(--text);border:1px solid #304537}button.ghost{background:transparent;color:var(--green);border:1px solid #31563c}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0b100ced;border-top:1px solid #26372b;display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:8;backdrop-filter:blur(14px)}
+nav button{background:transparent;color:var(--muted);padding:7px 5px;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;flex:1}
+nav button.active{color:var(--green)}nav b{font-size:18px}
+.task{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #233128}.task:last-child{border:0}.task input{accent-color:var(--green);width:19px;height:19px}.task.done label{text-decoration:line-through;color:#829187}
+input,textarea,select{width:100%;padding:12px;border-radius:11px;background:#090e0b;border:1px solid #304337;color:var(--text);font:inherit;margin:5px 0 10px}
+label.field{display:block;font-size:12px;color:var(--muted)}.pill{font-size:11px;padding:5px 9px;border-radius:20px;background:#1a3021;color:var(--green);border:1px solid #2b5638}
+.daygrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{padding:10px 0;text-align:center;border-radius:9px;background:#131c16;border:1px solid #29392e;font-size:12px}.day.current{border-color:var(--green);color:var(--green)}.day.complete{background:#173d25;color:var(--green)}
+textarea{min-height:110px;resize:vertical}.quote{font-size:17px;line-height:1.6;color:#e5f4e9}
+footer{text-align:center;color:#718177;font-size:11px;padding:20px}
+@media(min-width:650px){main{padding:24px}.grid.four{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">LEVEL <span>UP</span></div><div class="sub">DEIN 30-TAGE-NEUSTART</div></div><div class="pill" id="levelPill">LEVEL 1</div></header>
+<main>
+<section id="home" class="screen active">
+  <div class="row"><div><div class="small" id="greeting">DEIN HEUTIGER FOKUS</div><h1>Heute zählt.</h1><p id="dateText"></p></div><div style="font-size:35px">⚡</div></div>
+  <div class="card">
+    <div class="row"><b>Dein Fortschritt</b><span class="pill" id="dayLabel">Tag 1 / 30</span></div>
+    <div class="row" style="margin:12px 0 7px"><span class="small">Tagesaufgaben</span><b id="taskCount">0 / 8</b></div>
+    <div class="progress"><i id="taskBar" style="width:0%"></i></div>
+    <div class="grid four" style="margin-top:14px">
+      <div class="stat"><div class="num" id="xp">0</div><div class="small">XP-Punkte</div></div>
+      <div class="stat"><div class="num" id="streak">0</div><div class="small">Tage komplett</div></div>
+      <div class="stat"><div class="num" id="screenToday">–</div><div class="small">Bildschirmzeit</div></div>
+      <div class="stat"><div class="num" id="saved">0 €</div><div class="small">Gespart</div></div>
+    </div>
+  </div>
+  <div class="card"><h2>Deine heutigen Aufgaben</h2><div id="dailyTasks"></div><div class="actions"><button class="secondary" onclick="resetToday()">Heute zurücksetzen</button></div></div>
+  <div class="card"><div class="row"><h2>30-Tage-Challenge</h2><span class="small">Dein Weg</span></div><div class="daygrid" id="calendar"></div></div>
+  <div class="card"><h2>Dein Leitsatz</h2><div class="quote">„Ich warte nicht auf Motivation. Ich beginne – und baue Disziplin durch Wiederholung auf.“</div></div>
+</section>
+<section id="fitness" class="screen">
+  <h1>Fitness</h1><p>Bewegung zählt. Passe Training und Belastung an deinen Körper an.</p>
+  <div class="card"><h2>Training eintragen</h2><label class="field">Aktivität</label><select id="workoutType"><option>Krafttraining</option><option>Spaziergang</option><option>Radfahren</option><option>Mobilität / Dehnen</option><option>Fußball</option><option>Sonstiges</option></select><label class="field">Dauer in Minuten</label><input id="workoutMinutes" type="number" min="1" placeholder="z. B. 30"><label class="field">Notiz</label><input id="workoutNote" placeholder="Wie lief es?"><button onclick="addWorkout()">Training speichern · +20 XP</button></div>
+  <div class="card"><div class="row"><h2>Deine Aktivitäten</h2><span class="pill" id="workoutTotal">0 Einheiten</span></div><div id="workoutList" class="small">Noch keine Einträge.</div></div>
+</section>
+<section id="money" class="screen">
+  <h1>Finanzen</h1><p>Behalte Einnahmen, Ausgaben und dein Sparziel im Blick.</p>
+  <div class="card"><div class="grid"><div class="stat"><div class="num" id="incomeTotal">0 €</div><div class="small">Einnahmen</div></div><div class="stat"><div class="num" id="expenseTotal">0 €</div><div class="small">Ausgaben</div></div></div><div class="stat" style="margin-top:10px"><div class="num" id="balanceTotal">0 €</div><div class="small">Saldo aus Einträgen</div></div></div>
+  <div class="card"><h2>Buchung hinzufügen</h2><label class="field">Art</label><select id="moneyType"><option value="expense">Ausgabe</option><option value="income">Einnahme</option></select><label class="field">Betrag in Euro</label><input id="moneyAmount" type="number" min="0.01" step="0.01" placeholder="0,00"><label class="field">Kategorie / Notiz</label><input id="moneyNote" placeholder="z. B. Lebensmittel"><button onclick="addMoney()">Eintrag speichern</button></div>
+  <div class="card"><h2>Sparziel</h2><label class="field">Mein Ziel in Euro</label><input id="savingGoal" type="number" min="0" placeholder="z. B. 1000" onchange="saveGoal()"><div class="progress"><i id="savingBar" style="width:0%"></i></div><p id="savingInfo" class="small">Trage Einnahmen und Ausgaben ein, um deinen Saldo zu sehen.</p><div id="moneyList" class="small"></div></div>
+</section>
+<section id="career" class="screen">
+  <h1>Karriere</h1><p>Jeden Tag ein kleiner Schritt in Richtung Zukunft.</p>
+  <div class="card"><h2>Dein Fokus für heute</h2><textarea id="careerFocus" placeholder="Welche berufliche Aufgabe bringt dich weiter?"></textarea><button onclick="saveCareer()">Fokus speichern · +10 XP</button></div>
+  <div class="card"><h2>Weiterbildung – 30 Minuten</h2><p>Nutze die Zeit für eine Fähigkeit, die deine beruflichen Möglichkeiten verbessert.</p><label class="field">Was hast du gelernt?</label><input id="learningNote" placeholder="Thema oder Fähigkeit"><button onclick="addLearning()">Lerneinheit speichern · +15 XP</button><div id="learningList" class="small" style="margin-top:12px"></div></div>
+</section>
+<section id="mind" class="screen">
+  <h1>Mentale Stärke</h1><p>Geführte Entspannung und Selbsthypnose für Fokus und Zuversicht.</p>
+  <div class="card"><span class="pill">8–10 MINUTEN</span><h2 style="margin-top:12px">Dein täglicher Reset</h2><p>Setze oder lege dich an einen sicheren, ruhigen Ort. Nicht beim Fahren oder bei Tätigkeiten, die Aufmerksamkeit erfordern.</p><button onclick="startHypnosis()">Übung starten</button><div id="hypText" style="display:none;margin-top:16px"><div class="quote" id="hypLine"></div><div class="row" style="margin-top:14px"><button class="secondary" onclick="nextHyp()">Weiter</button><span class="small" id="hypStep">1 / 7</span></div></div></div>
+  <div class="card"><h2>Deine Affirmationen</h2><div class="quote">Ich kann klein anfangen.<br>Ich darf Pausen machen und wieder einsteigen.<br>Ich halte realistische Versprechen mir selbst gegenüber.<br>Ich entwickle Disziplin Schritt für Schritt.</div></div>
+  <p class="small">Selbsthypnose kann Entspannung und Fokussierung unterstützen. Sie ist keine garantierte Behandlung psychischer oder körperlicher Beschwerden.</p>
+</section>
+<section id="phone" class="screen">
+  <h1>Bildschirmzeit</h1><p>Reduziere Ablenkungen schrittweise – ohne Perfektionsdruck.</p>
+  <div class="card"><h2>Heutige Bildschirmzeit</h2><label class="field">Stunden</label><input id="phoneHours" type="number" min="0" max="24" step="0.25" placeholder="z. B. 5.5"><button onclick="savePhone()">Zeit speichern</button><p class="small" id="phoneAdvice">Dein Startwert: 5–7 Stunden. Miss zuerst ehrlich deinen Ist-Stand.</p></div>
+  <div class="card"><h2>Deine 30-Tage-Ziele</h2><div id="phoneTargets"></div></div>
+</section>
+<footer>LEVEL UP · Dein Fortschritt bleibt auf diesem Gerät gespeichert.</footer>
+</main>
+<nav>
+<button class="active" data-screen="home"><b>⌂</b>Home</button>
+<button data-screen="fitness"><b>✦</b>Fitness</button>
+<button data-screen="money"><b>€</b>Finanzen</button>
+<button data-screen="career"><b>↗</b>Karriere</button>
+<button data-screen="mind"><b>◎</b>Mind</button>
+<button data-screen="phone"><b>▣</b>Handy</button>
+</nav>
+<script>
+const KEY='levelup-v2-state';
+const defaults={checks:{},xp:0,workouts:[],money:[],goal:1000,career:'',learning:[],phone:{},start:new Date().toISOString().slice(0,10)};
+let data;try{data={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){data={...defaults}}
+const tasks=['Vor 07:00 Uhr aufgestanden','Morgens ohne unnötiges Scrollen gestartet','Selbsthypnose oder Meditation','Sport oder Bewegung','Eine wichtige Aufgabe erledigt','30 Minuten Weiterbildung','Finanzen kontrolliert','Morgen geplant'];
+const today=()=>new Date().toISOString().slice(0,10);
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function dayNum(){let a=new Date(data.start+'T12:00:00'),b=new Date(today()+'T12:00:00');return Math.max(1,Math.min(30,Math.floor((b-a)/86400000)+1))}
+function doneCount(d=dayNum()){return tasks.filter(t=>data.checks[d+'|'+t]).length}
+function addXP(n){data.xp+=n}
+function money(n){return new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(n)}
+function render(){
+ const d=dayNum(),count=doneCount();document.getElementById('dayLabel').textContent=`Tag ${d} / 30`;document.getElementById('taskCount').textContent=`${count} / 8`;document.getElementById('taskBar').style.width=(count/8*100)+'%';document.getElementById('xp').textContent=data.xp;document.getElementById('levelPill').textContent='LEVEL '+(Math.floor(data.xp/100)+1);
+ document.getElementById('streak').textContent=Array.from({length:30},(_,i)=>i+1).filter(x=>doneCount(x)===8).length;
+ document.getElementById('dateText').textContent=new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
+ document.getElementById('dailyTasks').innerHTML=tasks.map(t=>`<div class="task ${data.checks[d+'|'+t]?'done':''}"><input type="checkbox" ${data.checks[d+'|'+t]?'checked':''} onchange="toggleTask('${t.replace(/'/g,"\\'")}',this.checked)"><label>${t}</label></div>`).join('');
+ document.getElementById('calendar').innerHTML=Array.from({length:30},(_,i)=>`<div class="day ${i+1===d?'current':''} ${doneCount(i+1)===8?'complete':''}">${i+1}</div>`).join('');
+ const inc=data.money.filter(x=>x.type==='income').reduce((s,x)=>s+x.amount,0),exp=data.money.filter(x=>x.type==='expense').reduce((s,x)=>s+x.amount,0),bal=inc-exp;
+ document.getElementById('incomeTotal').textContent=money(inc);document.getElementById('expenseTotal').textContent=money(exp);document.getElementById('balanceTotal').textContent=money(bal);document.getElementById('saved').textContent=money(Math.max(0,bal));
+ document.getElementById('moneyList').innerHTML=data.money.slice(-5).reverse().map(x=>`${x.type==='income'?'+':'−'} ${money(x.amount)} · ${esc(x.note)}`).join('<br>')||'Noch keine Buchungen.';
+ document.getElementById('savingGoal').value=data.goal||'';document.getElementById('savingBar').style.width=(data.goal?Math.min(100,Math.max(0,bal/data.goal*100)):0)+'%';document.getElementById('savingInfo').textContent=`Saldo ${money(bal)} von ${money(data.goal||0)} Sparziel`;
+ document.getElementById('workoutTotal').textContent=data.workouts.length+' Einheiten';document.getElementById('workoutList').innerHTML=data.workouts.slice(-8).reverse().map(x=>`${esc(x.type)} · ${x.minutes} Min. ${x.note?'— '+esc(x.note):''}`).join('<br>')||'Noch keine Einträge.';
+ document.getElementById('learningList').innerHTML=data.learning.slice(-5).reverse().map(x=>`✓ ${esc(x)}`).join('<br>');
+ document.getElementById('careerFocus').value=data.career||'';document.getElementById('screenToday').textContent=data.phone[today()]!=null?data.phone[today()]+' h':'–';
+ document.getElementById('phoneHours').value=data.phone[today()]??'';document.getElementById('phoneTargets').innerHTML=[['Tag 1–7','Ist-Zeit messen, dann höchstens 30 Minuten reduzieren.'],['Tag 8–14','Weitere 30 Minuten reduzieren, wenn es machbar ist.'],['Tag 15–21','Benachrichtigungen und unnötige Apps begrenzen.'],['Tag 22–30','Eine bewusste, nachhaltige Grenze festlegen.']].map(x=>`<p><b>${x[0]}</b><br>${x[1]}</p>`).join('');
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toggleTask(t,v){let k=dayNum()+'|'+t;if(v&&!data.checks[k])addXP(5);data.checks[k]=v;save()}
+function resetToday(){if(confirm('Heutige Häkchen wirklich zurücksetzen?')){tasks.forEach(t=>delete data.checks[dayNum()+'|'+t]);save()}}
+function addWorkout(){let m=Number(document.getElementById('workoutMinutes').value);if(!m||m<1)return alert('Bitte Dauer eingeben.');data.workouts.push({type:document.getElementById('workoutType').value,minutes:m,note:document.getElementById('workoutNote').value});addXP(20);save();document.getElementById('workoutMinutes').value='';document.getElementById('workoutNote').value=''}
+function addMoney(){let a=Number(document.getElementById('moneyAmount').value);if(!a||a<=0)return alert('Bitte gültigen Betrag eingeben.');data.money.push({type:document.getElementById('moneyType').value,amount:a,note:document.getElementById('moneyNote').value});save();document.getElementById('moneyAmount').value='';document.getElementById('moneyNote').value=''}
+function saveGoal(){data.goal=Number(document.getElementById('savingGoal').value)||0;save()}
+function saveCareer(){data.career=document.getElementById('careerFocus').value;addXP(10);save();alert('Fokus gespeichert. +10 XP')}
+function addLearning(){let v=document.getElementById('learningNote').value.trim();if(!v)return;data.learning.push(v);addXP(15);save();document.getElementById('learningNote').value=''}
+function savePhone(){let v=Number(document.getElementById('phoneHours').value);if(!Number.isFinite(v)||v<0||v>24)return alert('Bitte 0 bis 24 Stunden eingeben.');data.phone[today()]=v;save();document.getElementById('phoneAdvice').textContent=v<=3?'Stark! Achte darauf, dass die Grenze alltagstauglich bleibt.': 'Gut, dass du misst. Reduziere in kleinen, realistischen Schritten.'}
+const lines=['Mach es dir bequem und richte deine Aufmerksamkeit auf deinen Atem.','Atme ruhig ein und langsam wieder aus. Lass Schultern und Kiefer locker.','Du musst gerade nichts leisten. Nimm wahr, wie dein Körper zur Ruhe kommt.','Stell dir vor, wie du morgen eine kleine wichtige Aufgabe beginnst – ruhig und ohne lange zu überlegen.','Wiederhole innerlich: Ich kann klein anfangen. Ich darf unperfekt sein. Ich kann nach einer Pause wieder einsteigen.','Stell dir vor, wie du dein Handy bewusst weglegst und deine Aufmerksamkeit auf das richtest, was dir wichtig ist.','Atme etwas tiefer. Zähle langsam von eins bis fünf und öffne in deinem Tempo die Augen.'];
+let hyp=0;function startHypnosis(){hyp=0;document.getElementById('hypText').style.display='block';document.getElementById('hypLine').textContent=lines[hyp];document.getElementById('hypStep').textContent='1 / 7'}
+function nextHyp(){if(hyp<lines.length-1){hyp++;document.getElementById('hypLine').textContent=lines[hyp];document.getElementById('hypStep').textContent=(hyp+1)+' / 7'}else{document.getElementById('hypLine').textContent='Übung abgeschlossen. Nimm dir jetzt einen kleinen konkreten Schritt für morgen vor.';addXP(10);save()}}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(b.dataset.screen).classList.add('active');window.scrollTo(0,0)}));
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
+</script>
+</body></html>
